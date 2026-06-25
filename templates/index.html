@@ -1,0 +1,166 @@
+{% set business_name = settings.business_name if settings is defined and settings.business_name else 'Snac N Cafe' %}
+{% set tagline = settings.tagline if settings is defined and settings.tagline else 'Fresh Food. Big Flavours.' %}
+{% set logo = settings.logo if settings is defined and settings.logo else '' %}
+{% set hero_image = settings.hero_image if settings is defined and settings.hero_image else '' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5b2c16">
+    <title>{{ business_name }} | Fast Food Menu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body class="home-page">
+    <header class="header site-header">
+        <a href="/" class="brand" aria-label="{{ business_name }} menu">
+            <span class="brand-mark">
+                {% if logo %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + logo) }}"
+                    alt="{{ business_name }} logo"
+                    style="
+                    width:100%;
+                    height:100%;
+                    object-fit:cover;
+                    border-radius:inherit;">
+                {% else %}
+                S
+                {% endif %}
+            </span>
+            <span class="brand-copy">
+                <strong>{{ business_name }}</strong>
+                <small>{{ tagline }}</small>
+            </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Menu navigation">
+            <a href="#categories" class="active">Menu</a>
+            <a href="/combo">Offers</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section"
+                 {% if hero_image %}
+                 style="
+                 background:
+                 linear-gradient(90deg, rgba(24, 13, 7, 0.88) 0%, rgba(49, 22, 10, 0.68) 40%, rgba(49, 22, 10, 0.12) 72%),
+                 linear-gradient(0deg, rgba(24, 13, 7, 0.18), rgba(24, 13, 7, 0.18)),
+                 url('{{ url_for('static', filename='uploads/' + hero_image) }}');
+                 background-position:center;
+                 background-size:cover;"
+                 {% endif %}>
+            <div class="hero-content">
+                <span class="eyebrow">Fast food menu</span>
+                <h1>{{ tagline }}</h1>
+
+                <div class="search-container hero-search">
+                    <span class="search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m20 20-3.8-3.8"></path>
+                        </svg>
+                    </span>
+                    <input type="text" id="foodSearch" placeholder="Search burgers, mojitos, combos..." autocomplete="off" aria-label="Search menu">
+                    <span class="search-hint">Enter</span>
+                    <div id="searchSuggestions" class="search-suggestions"></div>
+                </div>
+
+                <div class="hero-meta">
+                    <span><strong>4.8</strong>Guest rating</span>
+                    <span><strong>Fresh</strong>Prepared in-house</span>
+                    <span><strong>Hot</strong>Burgers, pizza & snacks</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="content-section categories-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow dark">Browse categories</span>
+                    <h2>Explore the menu</h2>
+                </div>
+                <span class="swipe-note">Swipe to browse</span>
+            </div>
+
+            <div class="categories">
+                <a href="/falooda" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=500&q=80" alt="Falooda" loading="lazy"><p>Falooda</p><span>Sweet & chilled</span></div></a>
+                <a href="/mojito" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=500&q=80" alt="Mojito" loading="lazy"><p>Mojito</p><span>Cool refreshers</span></div></a>
+                <a href="/lemonade" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?auto=format&fit=crop&w=500&q=80" alt="Lemonade" loading="lazy"><p>Lemonade</p><span>Zesty & fresh</span></div></a>
+                <a href="/smoothie" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=500&q=80" alt="Smoothie" loading="lazy"><p>Smoothie</p><span>Fruit goodness</span></div></a>
+                <a href="/fries" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=500&q=80" alt="French Fries" loading="lazy"><p>French Fries</p><span>Golden & crispy</span></div></a>
+                <a href="/quick_bites" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1621852004158-f3bc188ace2d?auto=format&fit=crop&w=500&q=80" alt="Quick Bites" loading="lazy"><p>Quick Bites</p><span>Snack plates</span></div></a>
+                <a href="/momos" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=500&q=80" alt="Momos" loading="lazy"><p>Momos</p><span>Steamy favourites</span></div></a>
+                <a href="/chinese" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500&q=80" alt="Chinese" loading="lazy"><p>Chinese</p><span>Wok-style plates</span></div></a>
+                <a href="/fried_chicken" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=500&q=80" alt="Fried Chicken" loading="lazy"><p>Fried Chicken</p><span>Crunchy & juicy</span></div></a>
+                <a href="/rolls" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=500&q=80" alt="Rolls" loading="lazy"><p>Rolls</p><span>Perfectly wrapped</span></div></a>
+                <a href="/burger" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80" alt="Burger" loading="lazy"><p>Burger</p><span>Big, bold bites</span></div></a>
+                <a href="/pizza" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=500&q=80" alt="Pizza" loading="lazy"><p>Pizza</p><span>Cheesy classics</span></div></a>
+                <a href="/sandwiches" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=500&q=80" alt="Sandwiches" loading="lazy"><p>Sandwiches</p><span>Toasted fresh</span></div></a>
+                <a href="/milk_shakes" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=500&q=80" alt="Milk Shakes" loading="lazy"><p>Milk Shakes</p><span>Thick & creamy</span></div></a>
+                <a href="/fresh_juices" class="category-link"><div class="category-card"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=500&q=80" alt="Fresh Juices" loading="lazy"><p>Fresh Juices</p><span>Pure refreshment</span></div></a>
+                <a href="/combo" class="category-link"><div class="category-card category-card-offer"><img src="{{ url_for('static', filename='images/combo.png') }}" alt="Combo Deals" loading="lazy"><p>Combo Deals</p><span>Menu savings</span></div></a>
+            </div>
+        </section>
+
+        <section class="content-section combo-section">
+            <a href="/combo" class="combo-banner">
+                <div class="combo-copy">
+                    <span class="deal-pill">Cafe combo offers</span>
+                    <h2>Pair more. Save more.</h2>
+                    <p>Explore curated combos with burgers, fries, drinks, and shareable cafe favourites.</p>
+                    <span class="combo-cta">View combo deals <strong>&rarr;</strong></span>
+                </div>
+                <div class="combo-image">
+                    <img src="{{ url_for('static', filename='images/combo.png') }}" alt="Combo meal offer" loading="lazy">
+                    <span class="discount-badge">Save<br><strong>25%</strong></span>
+                </div>
+            </a>
+        </section>
+
+        <section class="content-section signature-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow dark">Signature items</span>
+                    <h2>Guest favourites</h2>
+                </div>
+            </div>
+
+            <div class="signature-grid">
+                <a href="/burger" class="signature-card">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=85" alt="Signature burger" loading="lazy">
+                    <div><span>Chef pick</span><h3>Loaded Burgers</h3><p>Rich, juicy cafe-style burgers with bold flavours.</p></div>
+                </a>
+                <a href="/pizza" class="signature-card">
+                    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85" alt="Pizza" loading="lazy">
+                    <div><span>Hot plate</span><h3>Classic Pizzas</h3><p>Golden crust, melty cheese, and generous toppings.</p></div>
+                </a>
+                <a href="/mojito" class="signature-card">
+                    <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85" alt="Mojito" loading="lazy">
+                    <div><span>Refreshers</span><h3>Chilled Mojitos</h3><p>Bright, cool drinks to pair with every snack.</p></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="content-section trust-section">
+            <article><span>01</span><div><h3>Freshly prepared</h3><p>Made in-house with care for dine-in guests.</p></div></article>
+            <article><span>02</span><div><h3>Quality ingredients</h3><p>Restaurant-style plates with consistent taste.</p></div></article>
+            <article><span>03</span><div><h3>Easy menu browsing</h3><p>Browse categories and choose at your table.</p></div></article>
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="/" class="active"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Menu</span></a>
+        <a href="/combo"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2Zm10 14V7M12 7H7.5a2.5 2.5 0 1 1 2.1-3.9L12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.1-3.9L12 7Z"/></svg><span>Offers</span></a>
+        <a href="/contact"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg><span>Contact</span></a>
+    </nav>
+</body>
+</html>

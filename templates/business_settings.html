@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Business Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+</head>
+
+<body style="
+font-family:Arial;
+background:#fff8ef;
+padding:20px;">
+
+    <div style="
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;">
+
+        <h1 style="
+        text-align:center;
+        color:red;">
+
+            Business Settings
+
+        </h1>
+
+        <form
+        method="POST"
+        enctype="multipart/form-data">
+
+            <input
+                type="text"
+                name="business_name"
+                placeholder="Business Name"
+                value="{{ settings.business_name or '' }}"
+                required
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <input
+                type="text"
+                name="tagline"
+                placeholder="Tagline"
+                value="{{ settings.tagline or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <textarea
+                name="description"
+                placeholder="Description"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;
+                border:1px solid #ddd;
+                border-radius:10px;
+                resize:vertical;">{{ settings.description or '' }}</textarea>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Phone"
+                value="{{ settings.phone or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <input
+                type="text"
+                name="whatsapp"
+                placeholder="WhatsApp"
+                value="{{ settings.whatsapp or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <textarea
+                name="address"
+                placeholder="Address"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;
+                border:1px solid #ddd;
+                border-radius:10px;
+                resize:vertical;">{{ settings.address or '' }}</textarea>
+
+            <input
+                type="text"
+                name="opening_hours"
+                placeholder="Opening Hours"
+                value="{{ settings.opening_hours or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <input
+                type="text"
+                name="instagram"
+                placeholder="Instagram"
+                value="{{ settings.instagram or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <input
+                type="text"
+                name="facebook"
+                placeholder="Facebook"
+                value="{{ settings.facebook or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <input
+                type="url"
+                name="google_maps"
+                placeholder="Google Maps URL"
+                value="{{ settings.google_maps or '' }}"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <label>
+                Logo Upload
+            </label>
+
+            {% if settings.logo %}
+
+            <div style="
+            margin-top:10px;
+            margin-bottom:15px;">
+
+                <img
+                    src="{{ url_for(
+                    'static',
+                    filename='uploads/' + settings.logo
+                    ) }}"
+                    alt="Business Logo"
+                    style="
+                    max-width:120px;
+                    height:auto;
+                    display:block;">
+
+            </div>
+
+            {% endif %}
+
+            <input
+                type="file"
+                name="logo"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:15px;">
+
+            <label>
+                Hero Image Upload
+            </label>
+
+            {% if settings.hero_image %}
+
+            <div style="
+            margin-top:10px;
+            margin-bottom:15px;">
+
+                <img
+                    src="{{ url_for(
+                    'static',
+                    filename='uploads/' + settings.hero_image
+                    ) }}"
+                    alt="Hero Image"
+                    style="
+                    width:100%;
+                    max-height:240px;
+                    object-fit:cover;
+                    display:block;">
+
+            </div>
+
+            {% endif %}
+
+            <input
+                type="file"
+                name="hero_image"
+                style="
+                width:100%;
+                padding:15px;
+                margin-bottom:20px;">
+
+            <button
+                type="submit"
+                style="
+                width:100%;
+                padding:15px;
+                background:red;
+                color:white;
+                border:none;
+                border-radius:10px;
+                font-size:16px;">
+
+                Save Settings
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/admin-dashboard"
+           style="
+           text-decoration:none;
+           color:red;
+           font-weight:bold;">
+
+            Back to Dashboard
+
+        </a>
+
+    </div>
+
+</body>
+</html>

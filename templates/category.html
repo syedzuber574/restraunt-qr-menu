@@ -1,0 +1,154 @@
+{% set business_name = settings.business_name if settings is defined and settings.business_name else 'Snac N Cafe' %}
+{% set tagline = settings.tagline if settings is defined and settings.tagline else 'Burgers, pizza & snacks' %}
+{% set logo = settings.logo if settings is defined and settings.logo else '' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5b2c16">
+    <title>{{ title }} | {{ business_name }} Menu</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body class="menu-page {% if category == 'combo' %}combo-page{% endif %}">
+    <header class="header site-header">
+        <a href="/" class="brand" aria-label="{{ business_name }} menu">
+            <span class="brand-mark">
+                {% if logo %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + logo) }}"
+                    alt="{{ business_name }} logo"
+                    style="
+                    width:100%;
+                    height:100%;
+                    object-fit:cover;
+                    border-radius:inherit;">
+                {% else %}
+                S
+                {% endif %}
+            </span>
+            <span class="brand-copy">
+                <strong>{{ business_name }}</strong>
+                <small>{{ tagline }}</small>
+            </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Menu navigation">
+            <a href="/">Menu</a>
+            <a href="/combo" {% if category == "combo" %}class="active"{% endif %}>Offers</a>
+        </nav>
+    </header>
+
+    <main>
+        {% if category != "combo" %}
+        <section class="category-hero category-{{ category }}">
+            <div class="category-hero-overlay"></div>
+            <div class="category-hero-content">
+                <a href="/" class="back-link">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                    Back to menu
+                </a>
+                <span class="eyebrow">{{ business_name }} menu</span>
+                <h1>{{ title }}</h1>
+                <p>Explore freshly prepared cafe favourites with clear prices and premium restaurant-style presentation.</p>
+                <div class="category-hero-tags">
+                    <span>Freshly made</span>
+                    <span>Quality ingredients</span>
+                    <span>Dine-in friendly</span>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="menu-content {% if category == 'combo' %}combo-menu-content{% endif %}">
+            {% if category == "combo" %}
+            <a href="/" class="back-link dark-back">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                Back to menu
+            </a>
+            {% endif %}
+
+            <div class="section-heading menu-heading">
+                <div>
+                    {% if category == "combo" %}
+                    <span class="eyebrow dark">Combo deals</span>
+                    <h2>Offers on the menu</h2>
+                    {% else %}
+                    <span class="eyebrow dark">Choose your favourite</span>
+                    <h2>{{ title }} Menu</h2>
+                    {% endif %}
+                </div>
+                {% if items %}
+                <span class="item-count">{{ items|length }} menu option{% if items|length != 1 %}s{% endif %}</span>
+                {% endif %}
+            </div>
+
+            {% if category == "combo" %}
+            <div class="combo-intro">
+                <span>Save on curated pairings</span>
+                <p>Browse combo cards with clear inclusions, pricing, and savings without leaving the menu flow.</p>
+            </div>
+            {% endif %}
+
+            {% if items %}
+            <div class="food-grid {% if category == 'combo' %}combo-grid{% endif %}">
+                {% for item in items %}
+                <article class="food-card {% if item.combo_contents %}combo-card{% endif %}">
+                    <div class="food-image">
+                        <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.name }}" loading="lazy">
+                        <span class="food-badge">{% if item.combo_contents %}Combo Deal{% else %}Menu Item{% endif %}</span>
+                    </div>
+
+                    <div class="food-card-content">
+                        <div class="food-card-topline">
+                            <span class="quality-dot" aria-hidden="true"></span>
+                            <span class="food-rating">&#9733; 4.8</span>
+                        </div>
+
+                        <h3>{{ item.name }}</h3>
+                        <p class="food-price"><span class="rupee">Rs.</span><span class="price-value">{{ item.price }}</span></p>
+
+                        {% if item.combo_contents %}
+                        <div class="combo-contents">
+                            <span>Included</span>
+                            {{ item.combo_contents }}
+                        </div>
+                        <div class="savings-note">Combo savings highlighted in-restaurant</div>
+                        {% else %}
+                        <div class="food-description">Prepared fresh with quality ingredients for a satisfying cafe plate.</div>
+                        {% endif %}
+
+                        <div class="food-actions">
+                            <span class="view-only-badge">Available on menu</span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <span class="empty-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 2v7a3 3 0 0 0 3 3V2M9 2v20M18 2v20M15 2v7h6"/></svg>
+                </span>
+                <h2>Something delicious is coming</h2>
+                <p>No items have been added to this section yet. Please browse another menu category.</p>
+                <a href="/" class="primary-link">Explore categories</a>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+        <a href="/"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Menu</span></a>
+        <a href="/combo" {% if category == "combo" %}class="active"{% endif %}><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2Zm10 14V7M12 7H7.5a2.5 2.5 0 1 1 2.1-3.9L12 7Zm0 0h4.5a2.5 2.5 0 1 0-2.1-3.9L12 7Z"/></svg><span>Offers</span></a>
+        <a href="/contact"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg><span>Contact</span></a>
+    </nav>
+</body>
+</html>
